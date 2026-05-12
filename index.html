@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>THE THUMB // EXECUTION NETWORK</title>
+
+<style>
+
+/* ========================================================= */
+/* GENERAL */
+/* ========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:
+    radial-gradient(circle at top,
+    #4a0000 0%,
+    #120000 35%,
+    #050000 100%);
+
+    color:#e9d2b5;
+
+    font-family:Georgia, serif;
+
+    overflow-x:hidden;
+}
+
+/* ========================================================= */
+/* OVERLAYS */
+/* ========================================================= */
+
+.overlay-noise{
+
+    position:fixed;
+    inset:0;
+
+    background-image:
+    url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+
+    opacity:0.12;
+
+    pointer-events:none;
+
+    z-index:2;
+}
+
+.overlay-lines{
+
+    position:fixed;
+    inset:0;
+
+    background:
+    repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.015),
+    rgba(255,255,255,0.015) 1px,
+    transparent 1px,
+    transparent 4px
+    );
+
+    pointer-events:none;
+
+    z-index:3;
+}
+
+/* ========================================================= */
+/* HEADER */
+/* ========================================================= */
+
+header{
+
+    position:relative;
+
+    padding:60px 20px;
+
+    text-align:center;
+
+    border-bottom:1px solid rgba(255,180,120,0.15);
+
+    background:
+    linear-gradient(to bottom,
+    rgba(40,0,0,0.95),
+    rgba(5,0,0,0.98));
+}
+
+.thumb-logo{
+
+    width:120px;
+
+    filter:
+    drop-shadow(0 0 18px rgba(255,80,80,0.35));
+}
+
+h1{
+
+    margin-top:25px;
+
+    font-size:42px;
+
+    letter-spacing:18px;
+
+    color:#f3d4aa;
+}
+
+.subtitle{
+
+    margin-top:10px;
+
+    color:#9e7454;
+
+    letter-spacing:5px;
+
+    font-size:12px;
+}
+
+/* ========================================================= */
+/* CONTAINER */
+/* ========================================================= */
+
+.container{
+
+    width:94%;
+
+    max-width:1700px;
+
+    margin:auto;
+
+    padding-top:70px;
+    padding-bottom:120px;
+}
+
+/* ========================================================= */
+/* RANGOS */
+/* ========================================================= */
+
+.section{
+
+    margin-bottom:120px;
+}
+
+.section-title{
+
+    font-size:32px;
+
+    letter-spacing:8px;
+
+    color:#e7bf94;
+}
+
+.section-line{
+
+    width:100%;
+    height:1px;
+
+    margin-top:14px;
+    margin-bottom:35px;
+
+    background:
+    linear-gradient(to right,
+    rgba(255,180,120,0.5),
+    transparent);
+}
+
+/* ========================================================= */
+/* GRID */
+/* ========================================================= */
+
+.dossier-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:30px;
+}
+
+@media(max-width:1400px){
+
+    .dossier-grid{
+
+        grid-template-columns:
+        repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:700px){
+
+    .dossier-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    h1{
+
+        font-size:28px;
+
+        letter-spacing:8px;
+    }
+
+}
+
+/* ========================================================= */
+/* DOSSIERS */
+/* ========================================================= */
+
+.dossier{
+
+    position:relative;
+
+    background:
+    linear-gradient(to bottom,
+    rgba(30,0,0,0.95),
+    rgba(10,0,0,0.98));
+
+    border:1px solid rgba(255,160,110,0.12);
+
+    padding:28px;
+
+    overflow:hidden;
+
+    transition:.35s;
+
+    min-height:320px;
+}
+
+.dossier:hover:not(.disabled){
+
+    transform:translateY(-6px);
+
+    border-color:
+    rgba(255,180,130,0.35);
+
+    box-shadow:
+    0 0 30px rgba(255,120,80,0.08);
+}
+
+.dossier::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    radial-gradient(circle at top right,
+    rgba(255,120,80,0.12),
+    transparent 60%);
+
+    opacity:0;
+
+    transition:.4s;
+
+    pointer-events:none;
+}
+
+.dossier:hover::before{
+
+    opacity:1;
+}
+
+/* ========================================================= */
+/* SELLO */
+/* ========================================================= */
+
+.stamp{
+
+    position:absolute;
+
+    width:160px;
+
+    opacity:0;
+
+    right:-10px;
+    top:40px;
+
+    transform:
+    rotate(-18deg)
+    scale(0.8);
+
+    pointer-events:none;
+
+    transition:.5s;
+
+    filter:
+    drop-shadow(0 0 15px rgba(255,80,80,0.25));
+}
+
+.dossier.active .stamp,
+.dossier.completed .stamp{
+
+    opacity:0.18;
+
+    transform:
+    rotate(-18deg)
+    scale(1);
+}
+
+/* ========================================================= */
+/* TEXT */
+/* ========================================================= */
+
+.rank{
+
+    display:inline-block;
+
+    padding:5px 12px;
+
+    background:#140000;
+
+    border:1px solid rgba(255,180,120,0.2);
+
+    letter-spacing:3px;
+
+    font-size:10px;
+
+    margin-bottom:16px;
+}
+
+.dossier-title{
+
+    font-size:24px;
+
+    color:#f3d9b5;
+
+    margin-bottom:14px;
+}
+
+.reward{
+
+    color:#c8965a;
+
+    font-size:18px;
+
+    margin-bottom:18px;
+}
+
+.description{
+
+    line-height:1.7;
+
+    color:#b89574;
+
+    margin-bottom:22px;
+
+    min-height:90px;
+}
+
+.status{
+
+    margin-bottom:20px;
+
+    color:#7d5a45;
+
+    letter-spacing:2px;
+
+    font-size:11px;
+}
+
+/* ========================================================= */
+/* BUTTONS */
+/* ========================================================= */
+
+.take-btn{
+
+    width:100%;
+
+    padding:14px;
+
+    background:
+    linear-gradient(to right,
+    #3a0000,
+    #160000);
+
+    border:1px solid rgba(255,170,120,0.25);
+
+    color:#f0d3af;
+
+    letter-spacing:3px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.take-btn:hover:not(:disabled){
+
+    background:
+    linear-gradient(to right,
+    #5a0000,
+    #260000);
+}
+
+.take-btn:disabled{
+
+    cursor:not-allowed;
+}
+
+/* ========================================================= */
+/* STATES */
+/* ========================================================= */
+
+.dossier.locked{
+
+    opacity:.45;
+
+    filter:grayscale(1);
+}
+
+.dossier.locked .take-btn{
+
+    background:#222;
+}
+
+.dossier.active{
+
+    border-color:
+    rgba(255,180,120,0.4);
+
+    box-shadow:
+    0 0 25px rgba(255,120,80,0.15);
+}
+
+.dossier.completed{
+
+    opacity:.75;
+}
+
+.dossier.completed .take-btn{
+
+    background:#0f0f0f;
+    color:#777;
+}
+
+/* ========================================================= */
+/* FOOTER */
+/* ========================================================= */
+
+footer{
+
+    padding:50px;
+
+    text-align:center;
+
+    border-top:
+    1px solid rgba(255,180,120,0.1);
+
+    color:#775b49;
+
+    letter-spacing:4px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay-noise"></div>
+<div class="overlay-lines"></div>
+
+<header>
+
+<img class="thumb-logo"
+src="https://static.wikia.nocookie.net/library-of-ruina/images/2/21/TheThumbIcon.png/revision/latest/thumbnail/width/360/height/360?cb=20240606010025">
+
+<h1>THE THUMB</h1>
+
+<div class="subtitle">
+TABELLA DELLA MISSIONE // RENDE ORGOGLIOSA LA FAMIGLIA
+</div>
+
+</header>
+
+<div class="container">
+
+<!-- ========================================================= -->
+<!-- RUMOR -->
+<!-- ========================================================= -->
+
+<section class="section">
+
+<div class="section-title">
+RUMOR
+</div>
+
+<div class="section-line"></div>
+
+<div class="dossier-grid">
+
+<!-- 1 -->
+
+<div class="dossier">
+
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+
+<div class="rank">RUMOR</div>
+
+<div class="dossier-title">
+Cuentas Pendientes
+</div>
+
+<div class="reward">
+120.000 AHNS
+</div>
+
+<div class="description">
+Un Afiliado Se Tardo 1 Minuto en Pagar por su Proteccion Mensual, Destruye sus piernas por mi
+</div>
+
+<div class="status">
+DISPONIBLE
+</div>
+
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+
+</div>
+
+<!-- 2 -->
+
+<div class="dossier locked">
+
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+
+<div class="rank">RUMOR</div>
+
+<div class="dossier-title">
+Toma De Rehenes
+</div>
+
+<div class="reward">
+150.000 AHNS
+</div>
+
+<div class="description">
+La Operacion ya fue Aceptada por otro Soldato
+</div>
+
+<div class="status">
+GUADAGNARE RISPETTO
+</div>
+
+<button class="take-btn"
+disabled>
+UNAVAILABLE
+</button>
+
+</div>
+
+<!-- 3 -->
+
+<div class="dossier">
+
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+
+<div class="rank">RUMOR</div>
+
+<div class="dossier-title">
+Corta Lenguas
+</div>
+
+<div class="reward">
+110.000 AHNS
+</div>
+
+<div class="description">
+Hay un par de ratas en el H Corp que no dejan de faltarme el respeto, corta sus lenguas por mi
+</div>
+
+<div class="status">
+DISPONIBLE
+</div>
+
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+
+</div>
+
+<!-- 4 -->
+
+<div class="dossier">
+
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+
+<div class="rank">RUMOR</div>
+
+<div class="dossier-title">
+Tractor Cargo
+</div>
+
+<div class="reward">
+90.000 AHNS
+</div>
+
+<div class="description">
+Escolta un Cargamento De Municiones en Y Corp
+</div>
+
+<div class="status">
+DISPONIBLE
+</div>
+
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- MITO -->
+<!-- ========================================================= -->
+
+<section class="section">
+
+<div class="section-title">
+MITO URBANO
+</div>
+
+<div class="section-line"></div>
+
+<div class="dossier-grid">
+
+<div class="dossier">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+
+<div class="rank">MITO</div>
+<div class="dossier-title">Matanza Regular Numero 5</div>
+<div class="reward">420.000 AHNS</div>
+<div class="description">
+Una Distocion en Y Corp Parecida a un Camaleon me desagrada, Matala antes que se Torne en un Imbecil que Controle R corp o algo asi
+</div>
+<div class="status">PRIORIDAD ALTA</div>
+
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+
+</div>
+
+<div class="dossier locked">
+
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+
+<div class="rank">MITO</div>
+<div class="dossier-title">Fabricacion De Balas</div>
+<div class="reward">48.000 AHNS Por Cada Bala</div>
+<div class="description">
+Otra familia del Pulgar está realizando la operación actualmente
+</div>
+<div class="status">IN PROGRESS</div>
+
+<button class="take-btn"
+disabled>
+UNAVAILABLE
+</button>
+
+</div>
+
+<div class="dossier">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+
+<div class="rank">MITO</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">DISPONIBLE</div>
+
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+
+</div>
+
+<div class="dossier">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+
+<div class="rank">MITO</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">DISPONIBLE</div>
+
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- LEYENDA -->
+<!-- ========================================================= -->
+
+<section class="section">
+
+<div class="section-title">
+LEYENDA URBANA
+</div>
+
+<div class="section-line"></div>
+
+<div class="dossier-grid">
+
+<div class="dossier">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">LEYENDA</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">DISPONIBLE</div>
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+</div>
+
+<div class="dossier">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">LEYENDA</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">DISPONIBLE</div>
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+</div>
+
+<div class="dossier locked">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">LEYENDA</div>
+<div class="dossier-title">Toma De Y Corp Fase 1</div>
+<div class="reward">5.025.000 AHNS</div>
+<div class="description">
+La misión ya está siendo ejecutada por un Capo autorizado
+</div>
+<div class="status">MISSION ACTIVE</div>
+<button class="take-btn"
+disabled>
+UNAVAILABLE
+</button>
+</div>
+
+<div class="dossier">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">LEYENDA</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">DISPONIBLE</div>
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- PLAGA -->
+<!-- ========================================================= -->
+
+<section class="section">
+
+<div class="section-title">
+PLAGA URBANA
+</div>
+
+<div class="section-line"></div>
+
+<div class="dossier-grid">
+
+<div class="dossier">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">PLAGA</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">DISPONIBLE</div>
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+</div>
+
+<div class="dossier">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">PLAGA</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">DISPONIBLE</div>
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+</div>
+
+<div class="dossier locked">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">PLAGA</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">IN PROGRESS</div>
+<button class="take-btn"
+disabled>
+UNAVAILABLE
+</button>
+</div>
+
+<div class="dossier">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">PLAGA</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">DISPONIBLE</div>
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- PESADILLA -->
+<!-- ========================================================= -->
+
+<section class="section">
+
+<div class="section-title">
+PESADILLA URBANA
+</div>
+
+<div class="section-line"></div>
+
+<div class="dossier-grid">
+
+<div class="dossier">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">PESADILLA</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">DISPONIBLE</div>
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+</div>
+
+<div class="dossier">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">PESADILLA</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO.
+</div>
+<div class="status">DISPONIBLE</div>
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+</div>
+
+<div class="dossier locked">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">PESADILLA</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">DISPONIBLE</div>
+<button class="take-btn"
+disabled>
+UNAVAILABLE
+</button>
+</div>
+
+<div class="dossier">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">PESADILLA</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">DISPONIBLE</div>
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- ESTRELLA -->
+<!-- ========================================================= -->
+
+<section class="section">
+
+<div class="section-title">
+ESTRELLA DE LA CIUDAD
+</div>
+
+<div class="section-line"></div>
+
+<div class="dossier-grid">
+
+<div class="dossier locked">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">ESTRELLA</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">DISPONIBLE</div>
+<button class="take-btn"
+disabled>
+AUTHORITY REQUIRED
+</button>
+</div>
+
+<div class="dossier">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">ESTRELLA</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">DISPONIBLE</div>
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+</div>
+
+<div class="dossier locked">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">ESTRELLA</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">IN EXECUTION</div>
+<button class="take-btn"
+disabled>
+DISPONIBLE
+</button>
+</div>
+
+<div class="dossier">
+<img class="stamp"
+src="https://limbuscompany.wiki.gg/images/The_Thumb_Logo.png?4f32c8">
+<div class="rank">ESTRELLA</div>
+<div class="dossier-title">EN PROCESO</div>
+<div class="reward">EN PROCESO</div>
+<div class="description">
+EN PROCESO
+</div>
+<div class="status">DISPONIBLE</div>
+<button class="take-btn"
+onclick="takeMission(this)">
+ACCETTA L'ORDINE
+</button>
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<footer>
+THE THUMB // RENDI BILLY ORGOGLIOSO
+</footer>
+
+<iframe id="musicPlayer"
+width="0"
+height="0"
+src=""
+allow="autoplay">
+</iframe>
+
+<script>
+
+/* ========================================================= */
+/* MUSIC */
+/* ========================================================= */
+
+let startedMusic = false;
+
+document.addEventListener("click",() => {
+
+if(startedMusic) return;
+
+document.getElementById("musicPlayer").src =
+"https://www.youtube.com/embed/WC7gF3p5v2E?autoplay=1&loop=1&playlist=WC7gF3p5v2E";
+
+startedMusic = true;
+
+},{once:true});
+
+/* ========================================================= */
+/* MISSIONS */
+/* ========================================================= */
+
+function takeMission(btn){
+
+const dossier =
+btn.closest(".dossier");
+
+dossier.classList.add("active");
+
+btn.innerText =
+"CONFIRM COMPLETION";
+
+btn.onclick = function(){
+
+completeMission(dossier, btn);
+
+};
+
+}
+
+function completeMission(dossier, btn){
+
+dossier.classList.remove("active");
+
+dossier.classList.add("completed");
+
+btn.innerText =
+"EXECUTION COMPLETED";
+
+btn.disabled = true;
+
+const status =
+dossier.querySelector(".status");
+
+status.innerText =
+"COMPLETED";
+
+}
+
+</script>
+
+<!-- MÚSICA -->
+
+<iframe id="musicPlayer"
+width="0"
+height="0"
+src=""
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<script>
+
+let musicaIniciada = false;
+
+document.addEventListener("click", () => {
+
+    if (!musicaIniciada) {
+
+        document.getElementById("musicPlayer").src =
+        "https://www.youtube.com/embed/Sfj2ji6bv5E?autoplay=1&loop=1&playlist=Sfj2ji6bv5E";
+
+        musicaIniciada = true;
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+
+
+
